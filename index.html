@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Câmera ASCII</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="painel">
+    <button id="iniciar">Ligar câmera</button>
+    <label>Detalhe <input id="colunas" type="range" min="40" max="200" value="120"></label>
+    <label><input id="cor" type="checkbox" checked> Cor</label>
+    <span id="erro" role="alert"></span>
+  </div>
+  <canvas id="tela" role="img" aria-label="Imagem da câmera desenhada com caracteres"></canvas>
+  <video id="video" playsinline muted></video>
+  <canvas id="amostra"></canvas>
+
+<script src="script.js"></script>
+</body>
+</html>

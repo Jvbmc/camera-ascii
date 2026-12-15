@@ -2,20 +2,45 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Sua câmera desenhada com caracteres, em tempo real e colorida. Tire fotos e grave GIFs direto no navegador.">
 <title>Câmera ASCII</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="painel">
-    <button id="iniciar">Ligar câmera</button>
-    <label>Detalhe <input id="colunas" type="range" min="40" max="200" value="120"></label>
-    <label><input id="cor" type="checkbox" checked> Cor</label>
-    <span id="erro" role="alert"></span>
-  </div>
-  <canvas id="tela" role="img" aria-label="Imagem da câmera desenhada com caracteres"></canvas>
+  <main class="palco" id="palco">
+    <canvas id="tela" role="img" aria-label="Imagem da câmera desenhada com caracteres"></canvas>
+
+    <div class="inicio" id="inicio">
+      <h1>Câmera&nbsp;ASCII</h1>
+      <p>Sua câmera desenhada com caracteres. A imagem não sai do seu aparelho.</p>
+      <button id="iniciar" class="primario">Ligar câmera</button>
+      <p id="erro" class="erro" role="alert"></p>
+    </div>
+
+    <div class="flash" id="flash"></div>
+    <p class="status" id="status" role="status"></p>
+  </main>
+
+  <footer class="controles">
+    <div class="ajustes">
+      <label>Detalhe <input id="colunas" type="range" min="40" max="200" value="120"></label>
+      <label><input id="cor" type="checkbox" checked> Cor</label>
+    </div>
+
+    <div class="acoes">
+      <button id="trocar" class="icone" aria-label="Trocar câmera" hidden>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-3l-2-3H9L7 7H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1Z"/><path d="M9 13a3 3 0 0 1 5-2.2M15 13a3 3 0 0 1-5 2.2"/><path d="M14 9v2h-2M10 17v-2h2"/></svg>
+      </button>
+      <button id="foto" class="disparo" aria-label="Tirar foto" disabled></button>
+      <button id="gif" class="icone gif" aria-pressed="false" aria-label="Gravar GIF" disabled>GIF</button>
+    </div>
+  </footer>
+
   <video id="video" playsinline muted></video>
   <canvas id="amostra"></canvas>
+  <canvas id="quadro"></canvas>
 
 <script src="script.js"></script>
 </body>

@@ -186,3 +186,6 @@ async function pararGif() {
 }
 
 btnGif.addEventListener('click', () => (gravacao ? pararGif() : comecarGif()));
+
+// ?auto: liga sem esperar o clique (usado quando a câmera vem embutida em outra página).
+if (new URLSearchParams(location.search).has('auto')) $('iniciar').click();
